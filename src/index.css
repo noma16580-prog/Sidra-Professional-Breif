@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: 'Segoe UI', Tahoma, Arial, 'Tajawal', sans-serif;
+  
+  /* Palette Based on User Request */
+  --color-sidra-bg: #131313;
+  --color-sidra-text: #FAF9F6;
+  
+  /* Primary & Accent & Secondary */
+  --color-sidra-green: #507942;
+  --color-sidra-green-dark: #3F5E34;
+  --color-sidra-brown: #4A3728;
+  --color-sidra-brown-light: #5D4632;
+  --color-sidra-gold: #FFD700;
+  
+  /* Support Colors */
+  --color-sidra-muted: #A3A3A3;
+  --color-sidra-border: #3A2A1E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-sidra-bg);
+  color: var(--color-sidra-text);
+  margin: 0;
+  padding: 0;
+}
+
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+  .no-print, aside {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .print-area, .print-area * {
+    color: black !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+}
