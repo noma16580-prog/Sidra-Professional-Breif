@@ -173,8 +173,10 @@ function PresentationView() {
     setExplanation('');
 
     try {
-      if (!process.env.GEMINI_API_KEY) throw new Error('مفتاح API الخاص بـ Gemini غير موجود.');
-      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+      // @ts-ignore
+      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || (typeof process !== 'undefined' ? process.env.GEMINI_API_KEY : '');
+      if (!apiKey) throw new Error('مفتاح API الخاص بـ Gemini غير موجود.');
+      const ai = new GoogleGenAI({ apiKey });
       const response = await ai.models.generateContentStream({
         model: 'gemini-3.1-pro-preview',
         contents: `في سياق كتابة خطط وبريفات المشاريع، قم بشرح هذا العنوان بتبسيط وعمق وبلغة احترافية: "${slide.title}". قدم الشرح في فقرة واحدة أو فقرتين كحد أقصى.`,
@@ -304,9 +306,11 @@ function GeneratorView() {
     setOutput('');
 
     try {
-      if (!process.env.GEMINI_API_KEY) throw new Error('مفتاح API الخاص بـ Gemini غير موجود.');
+      // @ts-ignore
+      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || (typeof process !== 'undefined' ? process.env.GEMINI_API_KEY : '');
+      if (!apiKey) throw new Error('مفتاح API الخاص بـ Gemini غير موجود.');
 
-      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+      const ai = new GoogleGenAI({ apiKey });
       const trackName = TRACKS.find(t => t.id === selectedTrack)?.label || 'غير محدد';
       
       const response = await ai.models.generateContentStream({
@@ -531,9 +535,11 @@ function BuilderView() {
     setIsTyping(true);
 
     try {
-      if (!process.env.GEMINI_API_KEY) throw new Error('API Key missing');
+      // @ts-ignore
+      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || (typeof process !== 'undefined' ? process.env.GEMINI_API_KEY : '');
+      if (!apiKey) throw new Error('API Key missing');
       
-      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+      const ai = new GoogleGenAI({ apiKey });
       const historyArr = newMessages.map(m => ({ role: m.role, parts: [{ text: m.text }] }));
 
       const stream = await ai.models.generateContentStream({
